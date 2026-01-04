@@ -42,11 +42,11 @@
 
 
 <script setup>
-import { ref, reactive } from 'vue'
-import { useRouter } from 'vue-router'
+import { codeLoginService, sendCodeService } from '@/apis/user'
 import { setToken } from '@/utils/cookie'
-import { sendCodeService, codeLoginService } from '@/apis/user'
 import { ElMessage } from 'element-plus'
+import { reactive, ref } from 'vue'
+import { useRouter } from 'vue-router'
 
 const router = useRouter()
 
@@ -77,7 +77,7 @@ async function loginFun() {
     const loginRef = await codeLoginService(mobileForm)
     setToken(loginRef.data)
     ElMessage.success('登录成功')
-    router.push('/c-oj/home')
+    router.push('/c-oj/home/question')
   } catch (error) {
     console.error('登录失败:', error)
     ElMessage.error(error.message || '登录失败，请重试')
