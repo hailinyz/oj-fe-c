@@ -35,8 +35,7 @@
                 <span class="exam-hash-entry" v-if="isOngoingAndUnregisteredCompetition(exam)">已开赛</span>
                 <span class="exam-hash-entry" v-if="isEntryAndNotStart(exam)">已报名</span>
                 <div v-if="isHistoryExam(exam)">
-                  <el-button class="exam-practice-button" type="primary" plain
-                    @click="goExam(exam)">竞赛练习</el-button>
+                  <el-button class="exam-practice-button" type="primary" plain @click="goExam(exam)">竞赛练习</el-button>
                   <el-button class="exam-rank-button" type="primary" plain
                     @click="togglePopover(exam.examId)">查看排名</el-button>
                 </div>
@@ -76,6 +75,7 @@ import { enterExamService, getExamListService, getExamRankListService } from '@/
 import { getUserInfoService } from '@/apis/user';
 import router from '@/router';
 import { getToken } from '@/utils/cookie';
+import { ElMessageBox } from 'element-plus';
 import { reactive, ref } from 'vue';
 
 //参数定义
@@ -156,7 +156,7 @@ function handleCurrentChange(newPage) {
   getExamList()
 }
 
-function isOngoingAndUnregisteredCompetition(exam){
+function isOngoingAndUnregisteredCompetition(exam) {
   const now = new Date(); //当前时间
   return new Date(exam.startTime) < now && new Date(exam.endTime) > now && !exam.enter
 }
@@ -176,7 +176,7 @@ function isStartExam(exam) {
   return new Date(exam.startTime) < now && new Date(exam.endTime) > now && exam.enter;
 }
 
-function isCanEntry (exam) {
+function isCanEntry(exam) {
   const now = new Date();
   return new Date(exam.startTime) > now && !exam.enter;
 }
@@ -190,17 +190,32 @@ async function checkLogin() {
 }
 
 async function enterExam(examId) {
-  await checkLogin()
-  if (!isLogin.value) {
-    ElMessage.error('请先登录后报名参赛,谢谢')
+  try {
+    await ElMessageBox.confirm(
+      '确认报名参赛吗？',
+      '提示',
+      {
+        confirmButtonText: '确认',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }
+    )
+    await checkLogin()
+    if (!isLogin.value) {
+      ElMessage.error('请先登录后报名参赛,谢谢')
+      return
+    }
+    const enterExamDTO = ref({
+      examId: examId
+    })
+    await enterExamService(enterExamDTO.value)
+    ElMessage.success('您已报名成功，请按时参赛',)
+    getExamList() //报名成功后刷新竞赛列表
+  } catch {
+    // 用户点击取消，不做任何操作
     return
   }
-  const enterExamDTO = ref({
-    examId: examId
-  })
-  await enterExamService(enterExamDTO.value)
-  ElMessage.success('您已报名成功，请按时参赛',)
-  getExamList() //报名成功后刷新竞赛列表
+
 }
 
 function goExam(exam) {
@@ -209,7 +224,7 @@ function goExam(exam) {
 }
 
 const rankParams = reactive({
-  examId:'',
+  examId: '',
   pageNum: 1,
   pageSize: 9,
 })
