@@ -16,6 +16,13 @@ export function codeLoginService(params = {}) {
   });
 }
 
+export function logoutService() {
+  return service({
+    url: "/user/logout",
+    method: "delete",
+  });
+}
+
 export function getUserInfoService() {
   return service({
     url: "/user/info",
@@ -23,9 +30,35 @@ export function getUserInfoService() {
   });
 }
 
-export function logoutService() {
+export function getUserDetailService(userId) {
   return service({
-    url: "/user/logout",
-    method: "delete",
+    url: "/user/detail",
+    method: "get",
+    params: { userId },
+  });
+}
+
+
+export function editUserService(params = {}) {
+  return service({
+    url: "/user/edit",
+    method: "put",
+    data: params,
+  });
+}
+
+export function updateHeadImageService(params = {}) {
+  return service({
+    url: "/user/head-image/update",
+    method: "put",
+    data: params,
+  });
+}
+
+export function userSubmitService(params = {}) {
+  return service({
+    url: "/user/question/rabbit/submit",
+    method: "post",
+    data: params,
   });
 }
