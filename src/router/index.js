@@ -49,11 +49,11 @@ const router = createRouter({
       name: "login",
       component: () => import("@/views/Login.vue"),
     },
-/*     {
+    {
       path: "/c-oj/anwser",
       name: "anwser",
       component: () => import("@/views/Answer.vue"),
-    }, */
+    },
   ]
 })
 
