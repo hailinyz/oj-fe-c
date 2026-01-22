@@ -7,3 +7,9 @@ export function getMessageListService(params) {
     params,
   });
 }
+
+// 删除消息
+export const deleteMessageService = (textId) => {
+    return service.delete(`/user/message/delete/${textId}`);
+}
+

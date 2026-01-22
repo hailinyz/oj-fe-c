@@ -28,7 +28,7 @@
 </template>
 
 <script setup>
-import { getMessageListService } from "@/apis/message"
+import { deleteMessageService, getMessageListService } from "@/apis/message"
 import router from "@/router"
 import { reactive, ref } from "vue"
 
@@ -47,6 +47,32 @@ async function getMessageList() {
   total.value = ref.total
 }
 getMessageList()
+
+// 删除
+const handlerDelete = async (item) => {
+  try {
+    await ElMessageBox.confirm(
+      '确定删除该消息吗？',
+      '提示',
+      {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }
+    )
+      console.log(item)
+  await deleteMessageService(item.textId) //直接传textId
+    ElMessage({
+      type: 'success',
+      message: '删除成功!',
+    })
+  } catch {
+    // 取消删除不做任何操作
+  }
+
+  getMessageList()
+}
+
 
 const goBack = () => {
   router.go(-1)
