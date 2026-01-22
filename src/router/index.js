@@ -30,12 +30,12 @@ const router = createRouter({
           component: () => import('@/views/UserExam.vue'),
           meta: {showBanner: false}
         },
-/*         {
+        {
           path: 'user/message',
           name: 'userMessage',
           component: () => import('@/views/UserMessage.vue'),
           meta: {showBanner: false}
-        }, */
+        },
         {
           path: 'user/detail',
           name: 'userDetail',
